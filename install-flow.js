@@ -40,10 +40,6 @@
   function arrow() { return el('span', 'fc-arrow', ''); }
 
   var nodes = [];
-  var start = el('div', 'fc-start', 'iPhone (iOS 16+) + a computer, once');
-  chart.appendChild(start);
-  chart.appendChild(arrow());
-
   var decision = el('button', 'fc-node fc-decision', '<span class="fc-diamond" aria-hidden="true"></span><span class="fc-text"><b>Choose</b><small>Refresh with a computer or without?</small></span>');
   decision.type = 'button';
   decision.addEventListener('click', function () { go(0, true); });
@@ -69,10 +65,20 @@
     chart.appendChild(n);
     nodes[i] = n;
   }
-  var loop = el('button', 'fc-loop', '<span aria-hidden="true">\u21BA</span> every 7 days, back to Install');
+  var loop = el('button', 'fc-loop', '<span>\u21BA every 7 days, back to Install</span>');
+  loop.setAttribute('aria-label', 'Every 7 days, refresh: back to Install');
   loop.type = 'button';
   loop.addEventListener('click', function () { go(5, true); });
   chart.appendChild(loop);
+
+  // The loop line runs under the row from the middle of Refresh back to the middle of Install.
+  function placeLoop() {
+    var from = nodes[5], to = nodes[steps.length - 1];
+    var l = from.offsetLeft + from.offsetWidth / 2, r = to.offsetLeft + to.offsetWidth / 2;
+    loop.style.left = l + 'px';
+    loop.style.width = (r - l) + 'px';
+  }
+  window.addEventListener('resize', placeLoop);
 
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -97,7 +103,8 @@
     count.textContent = 'Step ' + (state.step + 1) + ' of ' + steps.length;
     back.disabled = state.step === 0;
     next.textContent = state.step === steps.length - 1 ? 'Start over' : 'Next \u2192';
-    // In the sideways (phone) chart, keep the current box in view.
+    placeLoop();
+    // When the chart scrolls sideways (phones), keep the current box in view.
     var cur = nodes[state.step];
     if (cur && chart.scrollWidth > chart.clientWidth + 4) {
       chart.scrollTo({ left: cur.offsetLeft - chart.clientWidth / 2 + cur.offsetWidth / 2, behavior: 'smooth' });
