@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TripGator: turn-by-turn on your Royal Enfield Tripper Pod</title>
+<meta name="description" content="TripGator puts Google Maps turn-by-turn directions on the Royal Enfield Tripper Pod. Free, no account, pairs once and reconnects by itself.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="docs.css">
+<script src="theme.js"></script>
+<style>
+  .site { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  .site section { scroll-margin-top: 80px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.25rem; }
+  .cta {
+    display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.25rem; border-radius: 12px;
+    font-weight: 700; font-size: .95rem; text-decoration: none !important; border: 1px solid var(--primary);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .cta.main { background: var(--primary); color: var(--on-primary, #fff); }
+  .cta.line { background: transparent; color: var(--primary); }
+  .hero-brand { display: flex; align-items: center; gap: .9rem; margin-bottom: .9rem; }
+  .hero-brand img { width: 64px; height: 64px; }
+  .hero-brand .motto { font-family: var(--f-display); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; color: var(--accent); }
+  .feature .ico { font-size: 1.5rem; line-height: 1; margin-bottom: .55rem; display: block; }
+  .feature h4 { margin-bottom: .3rem; }
+  .feature p { font-size: .9rem; color: var(--text-muted); }
+  .faq { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: .85rem 1.1rem; margin-bottom: .6rem; box-shadow: var(--shadow-sm); }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq[open] summary { margin-bottom: .5rem; }
+  .faq p, .faq li { font-size: .92rem; color: var(--text-muted); }
+  .faq ol { padding-left: 1.2rem; display: grid; gap: .25rem; }
+  .joke { color: var(--text); font-family: var(--f-display); font-weight: 900; font-size: 1.15rem; }
+  .site-foot { text-align: center; font-size: .82rem; color: var(--text-muted); padding: 1.5rem 1rem 2.5rem; border-top: 1px solid var(--border); }
+  .site-foot p + p { margin-top: .35rem; }
+  @media (max-width: 760px) { .suite-links { display: none; } }
+</style>
+</head>
+<body>
+<header class="suite"><div class="suite-inner">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"><img src="icon.svg" alt="" width="24" height="24"></span><span class="brand-name">TripGator</span></a>
+  <nav class="suite-links" aria-label="Sections">
+    <a href="#features">Features</a><a href="#how">How it works</a><a href="#preview">Preview</a><a href="#help">Help</a><a href="https://github.com/theashishbisht/TripGator-app/releases/latest">Download</a>
+  </nav>
+  <div class="suite-controls">
+    <div class="theme-switcher">
+      <button type="button" id="theme-trigger" class="btn-theme-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="theme-popover">
+        <span id="active-swatch" class="swatch-dot"></span><span id="active-theme-name">Theme</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <button type="button" id="theme-next-btn" class="btn-theme-next" title="Next page theme">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span>Next theme</span>
+      </button>
+      <div id="theme-popover" class="theme-popover" role="menu" aria-label="Page theme">
+        <div class="popover-group-label">Light themes</div><div id="light-theme-list"></div>
+        <div class="popover-group-label" style="margin-top:.45rem">Dark themes</div><div id="dark-theme-list"></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<main class="site" id="top">
+
+<section id="intro" class="mc-hero-section">
+  <div class="mc-hero">
+    <div class="mc-hero-copy">
+      <div class="hero-brand"><img src="icon.svg" alt="TripGator icon"><div><h1>TripGator</h1><span class="motto">Lean into the miles</span></div></div>
+      <p class="lede">Google Maps turn-by-turn directions on your Royal Enfield <b>Tripper Pod</b>. Plan a route on your phone, put the phone in your pocket, and follow the arrows on the Pod.</p>
+      <div class="hero-actions">
+        <a class="cta main" href="https://github.com/theashishbisht/TripGator-app/releases/latest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.76 3.5 12.69 3.5 15h17c0-2.31-1.3-4.24-2.9-5.52zM9 12.75a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Download for Android</a>
+        <a class="cta line" href="#preview">See the app</a>
+      </div>
+      <div class="meta" style="margin-top:1rem">
+        <span>Version <b>0.5.14</b></span>
+        <span>Android <b>8.0 or newer</b></span>
+        <span>Price <b>Free</b></span>
+      </div>
+    </div>
+    <div class="mc-pod-widget" aria-label="What the Tripper Pod shows">
+      <div class="mc-pod-bezel">
+        <div class="mc-pod-oled">
+          <span class="mc-pod-tag">TRIPPER</span>
+          <span class="mc-pod-arrow" aria-hidden="true">&#8625;</span>
+          <strong class="mc-pod-dist">250 m</strong>
+          <span class="mc-pod-eta">14 min &middot; 5.2 km</span>
+        </div>
+      </div>
+      <div class="mc-pod-caption"><span class="mc-pod-sub">Your Pod, guided by TripGator</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-head measure">
+    <span class="eyebrow">What it does</span>
+    <h2>Everything you need, nothing you don&rsquo;t</h2>
+  </div>
+  <div class="grid">
+    <div class="tile feature"><span class="ico" aria-hidden="true">&#129517;</span><h4>Google Maps routes</h4><p>Two-wheeler routes with live traffic, place search, and options to avoid tolls or highways.</p></div>
+    <div class="tile feature"><span class="ico" aria-hidden="true">&#8625;</span><h4>Arrows on the Pod</h4><p>Every turn, roundabout and U-turn shows on the Tripper Pod, with the distance to the turn and to your destination.</p></div>
+    <div class="tile feature"><span class="ico" aria-hidden="true">&#128225;</span><h4>Rides without mobile data</h4><p>Once a route is planned, guidance runs on GPS alone. Lost signal in the hills? You still get every turn.</p></div>
+    <div class="tile feature"><span class="ico" aria-hidden="true">&#128279;</span><h4>Pair once</h4><p>Type the Pod&rsquo;s PIN one time. After that, TripGator reconnects by itself whenever you switch the bike on.</p></div>
+    <div class="tile feature"><span class="ico" aria-hidden="true">&#128274;</span><h4>No account</h4><p>Nothing to sign into. Your pairing, routes and settings stay on your phone.</p></div>
+    <div class="tile feature"><span class="ico" aria-hidden="true">&#128205;</span><h4>Saved routes</h4><p>Multi-stop routes you can ride again, export and import.</p></div>
+    <div class="tile feature"><span class="ico" aria-hidden="true">&#128267;</span><h4>Easy on the battery</h4><p>GPS runs only while navigating, and Bluetooth searching slows down while the bike is parked.</p></div>
+    <div class="tile feature"><span class="ico" aria-hidden="true">&#127912;</span><h4>Make it yours</h4><p>Light and dark themes, a dark map, and a choice of map markers: dot, bike, arrow, puck, helmet or gator.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="section-head measure">
+    <span class="eyebrow">How it works</span>
+    <h2>From install to first ride in five minutes</h2>
+  </div>
+  <ol class="steps measure">
+    <li><div><strong>Install the app.</strong> Download the APK from the latest release and open it. If Android asks, allow installs from your browser or file manager.</div></li>
+    <li><div><strong>Allow the permissions.</strong> Nearby devices (to talk to the Pod), location (for guidance) and notifications (for the ride notification). Then tap <em>Allow unrestricted battery</em> in Settings so Android doesn&rsquo;t put TripGator to sleep mid-ride.</div></li>
+    <li><div><strong>Pair the Pod.</strong> Force-stop the official Royal Enfield app. On the <em>Pod</em> tab tap <em>Pair Pod</em>, switch the ignition on, and type the PIN the Pod shows. You only do this once.</div></li>
+    <li><div><strong>Plan your route.</strong> On the <em>Ride</em> tab search for a place, or pick a saved route, and tap <em>Ride</em>.</div></li>
+    <li><div><strong>Ride.</strong> Put the phone away. The Pod shows the next turn and how far it is, and TripGator keeps working with the screen off.</div></li>
+  </ol>
+</section>
+
+<section id="preview" class="pp-section">
+  <div class="section-head measure">
+    <span class="eyebrow">Preview</span>
+    <h2>Take a look around</h2>
+    <p class="muted">Tap the tabs on the phone, or use the buttons, to see each screen in light or dark.</p>
+  </div>
+  <div class="pp-toolbar" role="toolbar" aria-label="Phone preview controls">
+    <div class="pp-group" aria-label="Phone">
+      <button type="button" class="pp-btn" data-pp-device="android" aria-pressed="true">Android</button>
+      <button type="button" class="pp-btn" data-pp-device="ios" aria-pressed="false">iPhone</button>
+    </div>
+    <div class="pp-group" aria-label="Screen">
+      <button type="button" class="pp-btn" data-pp-tab="ride" aria-pressed="true">Ride</button>
+      <button type="button" class="pp-btn" data-pp-tab="routes" aria-pressed="false">Routes</button>
+      <button type="button" class="pp-btn" data-pp-tab="pod" aria-pressed="false">Pod</button>
+      <button type="button" class="pp-btn" data-pp-tab="settings" aria-pressed="false">Settings</button>
+    </div>
+    <div class="pp-group" aria-label="App theme">
+      <button type="button" class="pp-btn" data-pp-theme="light" aria-pressed="true">Light</button>
+      <button type="button" class="pp-btn" data-pp-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <div id="pp-stage" class="pp-stage" data-device="android" data-app-theme="light" data-tab="ride">
+    <!-- SAMSUNG GALAXY S25 ULTRA -->
+    <div class="pp-device" data-platform="android">
+      <div class="pp-device-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.76 3.5 12.69 3.5 15h17c0-2.31-1.3-4.24-2.9-5.52zM9 12.75a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+        <span>Samsung Galaxy S25 Ultra</span>
+        <small>Android</small>
+      </div>
+      <div class="pp-frame pp-frame-galaxy">
+        <div class="phone"><div class="phone-inner">
+          <div class="phone-status"><span class="pp-clock">18:33</span><span class="pp-punchhole" aria-hidden="true"></span><span>5G</span></div>
+          <div class="pp-body-wrap">
+            <div class="pp-screen-pane" data-view="ride">
+              <div class="body map">
+                <div class="road"></div>
+                <div class="banner"><span class="glyph">&#8625;</span><div><div class="big">In 250 m</div><div class="sub">Turn right onto NH 48</div></div></div>
+                <div class="row between"><span class="pill" data-pp-action="reconnect"><span class="ok-dot">&#9679;</span> Pod connected</span><span class="pill"><b>42 km/h</b></span></div>
+                <div class="push"></div>
+                <span class="round end" data-pp-action="voice">&#128266;</span><span class="round end" data-pp-action="locate">&#8982;</span>
+                <div class="box row between">
+                  <div><span class="eta">14 min</span> <span class="small">&middot; 5.2 km</span><br><span class="small">Arrive 18:47 &middot; Statue of Unity</span></div>
+                  <span class="btn tonal" data-pp-action="end">End</span>
+                </div>
+              </div>
+            </div>
+            <div class="pp-screen-pane" data-view="routes">
+              <div class="body">
+                <div class="title" style="font-size:14px">Saved routes</div>
+                <div class="small">Ride with no mobile data: turn-by-turn runs from GPS alone.</div>
+                <div class="box">
+                  <div class="row between"><div><div class="title">Weekend ride</div><div class="small">21.0 km &middot; 42 min</div></div><span class="btn" data-pp-action="ride">Ride</span></div>
+                  <div class="row" style="margin-top:5px"><span class="tag">Google</span><span class="tag">1 stop</span><span class="tag">16 Dec 2026</span></div>
+                  <div class="row" style="margin-top:5px"><span class="small link">Show on map</span><span class="small link" style="color:#B3261E">Delete</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="pp-screen-pane" data-view="pod">
+              <div class="body">
+                <div class="row between"><div><div class="title" style="font-size:14px">Tripper Pod</div><div class="small">Live view of the Pod&rsquo;s screen</div></div><span class="tag on"><span class="ok-dot">&#9679;</span> Connected</span></div>
+                <div class="podface"><div class="oled"><span class="g pp-pod-g">&#8625;</span><b class="pp-pod-d">250 m</b><i>5.2 km</i></div></div>
+                <div class="small" style="text-align:center">What your Pod is showing now</div>
+                <div class="box">
+                  <div class="row between"><span class="row"><span class="bt">&#5842;</span><span><b>Pod link</b><br><span class="small">Pod AA:BB:CC:&hellip;</span></span></span><span class="switch"></span></div>
+                  <div class="row" style="margin-top:6px"><span class="btn" data-pp-action="reconnect">Reconnect</span><span class="btn line">Re-pair</span></div>
+                </div>
+                <div class="box"><div class="title">Pod screen mode</div>
+                  <div class="row"><span class="btn tonal">Auto</span><span class="btn line">Light</span><span class="btn line">Dark</span></div></div>
+                <div class="box" data-pp-action="nextIcon"><div class="title">Icon test (bike parked)</div>
+                  <div class="row"><span class="mini pp-mini-g">&#8624;</span><span><b class="pp-mini-name">Turn left</b><br><span class="small pp-mini-code">Code 0x14 &middot; 5 of 46</span></span></div></div>
+              </div>
+            </div>
+            <div class="pp-screen-pane" data-view="settings">
+              <div class="body">
+                <div class="title" style="font-size:14px">Settings</div>
+                <div class="eyebrow">MAPS &amp; ROUTING</div>
+                <div class="box"><div class="small">Google Maps &middot; live traffic &middot; two-wheeler routes</div>
+                  <div style="margin-top:4px">Two-wheeler routes &#9673;<br>Avoid tolls &#9675;<br>Avoid highways &#9675;<br>Live traffic &#9673;<br><span data-pp-action="toggleDark" style="cursor:pointer">Dark map &#9675; / &#9673;</span></div>
+                  <div class="small">Your marker on the map</div>
+                  <div class="row"><span class="btn tonal">Dot</span><span class="btn line">Bike</span><span class="btn line">Arrow</span><span class="btn line">Puck</span><span class="btn line">Helmet</span><span class="btn line">Gator</span></div></div>
+                <div class="eyebrow">POD DISPLAY</div>
+                <div class="box"><div class="small">Bottom line</div>
+                  <div class="row"><span class="btn tonal">Distance left</span><span class="btn line">Time left</span><span class="btn line">Arrival</span></div>
+                  <div style="margin-top:4px">Driving side: Left (India) / Right<br>&ldquo;Then&rdquo; arrow &#9675;<br>Brighten near turn &#9673;<br>Compass when idle &#9675;</div></div>
+                <div class="eyebrow">SAVED ROUTES</div>
+                <div class="box"><div class="row"><span class="btn line">Export</span><span class="btn line">Import</span></div></div>
+                <div class="eyebrow">APP LOOK</div>
+                <div class="box">
+                  <div class="row"><span class="btn tonal">Auto</span><span class="btn line">Light</span><span class="btn line">Dark</span></div>
+                  <div class="small" style="margin-top:6px">Light theme</div>
+                  <div class="theme-row pick"><span>Warm Paper Indigo</span><span class="dots"><i style="background:#F9F8F4"></i><i style="background:#3D52D5"></i><i style="background:#2A7F62"></i> &#9662;</span></div>
+                  <div class="small">Dark theme</div>
+                  <div class="theme-row pick"><span>Warm Charcoal Amber</span><span class="dots"><i style="background:#171614"></i><i style="background:#E08B55"></i><i style="background:#5CAEA3"></i> &#9662;</span></div>
+                  <div class="row" style="margin-top:6px"><span class="btn" data-pp-action="toggleDark">Next theme</span></div>
+                </div>
+                <div class="eyebrow">PREREQUISITE FOR USING THE APP</div>
+                <div class="box"><b>The app is free, but the bike costs.</b><div class="small">You&rsquo;ll need a Royal Enfield with the Tripper Pod, a full tank and somewhere to go.</div></div>
+              </div>
+            </div>
+            <div class="pp-toast" role="status" aria-live="polite"></div>
+          </div>
+          <div class="nav">
+            <button type="button" data-tab="ride"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span>Ride</span></button>
+            <button type="button" data-tab="routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg><span>Routes</span></button>
+            <button type="button" data-tab="pod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg><span>Pod</span></button>
+            <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+          </div>
+          <div class="pp-os-bar"><span class="pp-android-gesture" aria-hidden="true"></span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- iPHONE 16 PRO -->
+    <div class="pp-device" data-platform="ios">
+      <div class="pp-device-label">
+        <svg width="13" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.18.65-2.88 1.48-.62.72-1.17 1.91-1.02 3.04 1.1.08 2.21-.55 2.89-1.37z"/></svg>
+        <span>iPhone 16 Pro</span>
+        <small>iOS</small>
+      </div>
+      <div class="pp-frame pp-frame-iphone">
+        <div class="phone"><div class="phone-inner">
+          <div class="phone-status"><span class="pp-clock">18:33</span><span class="pp-island" aria-hidden="true"><span class="pp-island-cam"></span></span><span>5G</span></div>
+          <div class="pp-body-wrap">
+            <div class="pp-screen-pane" data-view="ride">
+              <div class="body map">
+                <div class="road"></div>
+                <div class="banner"><span class="glyph">&#8625;</span><div><div class="big">In 250 m</div><div class="sub">Turn right onto NH 48</div></div></div>
+                <div class="row between"><span class="pill" data-pp-action="reconnect"><span class="ok-dot">&#9679;</span> Pod connected</span><span class="pill"><b>42 km/h</b></span></div>
+                <div class="push"></div>
+                <span class="round end" data-pp-action="voice">&#128266;</span><span class="round end" data-pp-action="locate">&#8982;</span>
+                <div class="box row between">
+                  <div><span class="eta">14 min</span> <span class="small">&middot; 5.2 km</span><br><span class="small">Arrive 18:47 &middot; Statue of Unity</span></div>
+                  <span class="btn tonal" data-pp-action="end">End</span>
+                </div>
+              </div>
+            </div>
+            <div class="pp-screen-pane" data-view="routes">
+              <div class="body">
+                <div class="title" style="font-size:14px">Saved routes</div>
+                <div class="small">Ride with no mobile data: turn-by-turn runs from GPS alone.</div>
+                <div class="box">
+                  <div class="row between"><div><div class="title">Weekend ride</div><div class="small">21.0 km &middot; 42 min</div></div><span class="btn" data-pp-action="ride">Ride</span></div>
+                  <div class="row" style="margin-top:5px"><span class="tag">Google</span><span class="tag">1 stop</span><span class="tag">16 Dec 2026</span></div>
+                  <div class="row" style="margin-top:5px"><span class="small link">Show on map</span><span class="small link" style="color:#B3261E">Delete</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="pp-screen-pane" data-view="pod">
+              <div class="body">
+                <div class="row between"><div><div class="title" style="font-size:14px">Tripper Pod</div><div class="small">Live view of the Pod&rsquo;s screen</div></div><span class="tag on"><span class="ok-dot">&#9679;</span> Connected</span></div>
+                <div class="podface"><div class="oled"><span class="g pp-pod-g">&#8625;</span><b class="pp-pod-d">250 m</b><i>5.2 km</i></div></div>
+                <div class="small" style="text-align:center">What your Pod is showing now</div>
+                <div class="box">
+                  <div class="row between"><span class="row"><span class="bt">&#5842;</span><span><b>Pod link</b><br><span class="small">Pod RE_DISP</span></span></span><span class="switch"></span></div>
+                  <div class="row" style="margin-top:6px"><span class="btn" data-pp-action="reconnect">Reconnect</span><span class="btn line">Re-pair</span></div>
+                </div>
+                <div class="box"><div class="title">Pod screen mode</div>
+                  <div class="row"><span class="btn tonal">Auto</span><span class="btn line">Light</span><span class="btn line">Dark</span></div></div>
+                <div class="box" data-pp-action="nextIcon"><div class="title">Icon test (bike parked)</div>
+                  <div class="row"><span class="mini pp-mini-g">&#8624;</span><span><b class="pp-mini-name">Turn left</b><br><span class="small pp-mini-code">Code 0x14 &middot; 5 of 46</span></span></div></div>
+              </div>
+            </div>
+            <div class="pp-screen-pane" data-view="settings">
+              <div class="body">
+                <div class="title" style="font-size:14px">Settings</div>
+                <div class="eyebrow">MAPS &amp; ROUTING</div>
+                <div class="box"><div class="small">Google Maps &middot; live traffic &middot; two-wheeler routes</div>
+                  <div style="margin-top:4px">Two-wheeler routes &#9673;<br>Avoid tolls &#9675;<br>Avoid highways &#9675;<br>Live traffic &#9673;<br><span data-pp-action="toggleDark" style="cursor:pointer">Dark map &#9675; / &#9673;</span></div>
+                  <div class="small">Your marker on the map</div>
+                  <div class="row"><span class="btn tonal">Dot</span><span class="btn line">Bike</span><span class="btn line">Arrow</span><span class="btn line">Puck</span><span class="btn line">Helmet</span><span class="btn line">Gator</span></div></div>
+                <div class="eyebrow">POD DISPLAY</div>
+                <div class="box"><div class="small">Bottom line</div>
+                  <div class="row"><span class="btn tonal">Distance left</span><span class="btn line">Time left</span><span class="btn line">Arrival</span></div>
+                  <div style="margin-top:4px">Driving side: Left (India) / Right<br>&ldquo;Then&rdquo; arrow &#9675;<br>Brighten near turn &#9673;<br>Compass when idle &#9675;</div></div>
+                <div class="eyebrow">SAVED ROUTES</div>
+                <div class="box"><div class="row"><span class="btn line">Export</span><span class="btn line">Import</span></div></div>
+                <div class="eyebrow">APP LOOK</div>
+                <div class="box">
+                  <div class="row"><span class="btn tonal">Auto</span><span class="btn line">Light</span><span class="btn line">Dark</span></div>
+                  <div class="small" style="margin-top:6px">Light theme</div>
+                  <div class="theme-row pick"><span>Warm Paper Indigo</span><span class="dots"><i style="background:#F9F8F4"></i><i style="background:#3D52D5"></i><i style="background:#2A7F62"></i> &#9662;</span></div>
+                  <div class="small">Dark theme</div>
+                  <div class="theme-row pick"><span>Warm Charcoal Amber</span><span class="dots"><i style="background:#171614"></i><i style="background:#E08B55"></i><i style="background:#5CAEA3"></i> &#9662;</span></div>
+                  <div class="row" style="margin-top:6px"><span class="btn" data-pp-action="toggleDark">Next theme</span></div>
+                </div>
+                <div class="eyebrow">PREREQUISITE FOR USING THE APP</div>
+                <div class="box"><b>The app is free, but the bike costs.</b><div class="small">You&rsquo;ll need a Royal Enfield with the Tripper Pod, a full tank and somewhere to go.</div></div>
+              </div>
+            </div>
+            <div class="pp-toast" role="status" aria-live="polite"></div>
+          </div>
+          <div class="nav">
+            <button type="button" data-tab="ride"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg><span>Ride</span></button>
+            <button type="button" data-tab="routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg><span>Routes</span></button>
+            <button type="button" data-tab="pod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg><span>Pod</span></button>
+            <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+          </div>
+          <div class="pp-os-bar"><span class="pp-ios-home" aria-hidden="true"></span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <p class="muted" style="text-align:center;margin-top:1rem">The iPhone version is still being built. Android is available now.</p>
+  <script src="phone-preview.js"></script>
+</section>
+
+<section id="needs">
+  <div class="section-head measure">
+    <span class="eyebrow">What you need</span>
+    <h2>Before you ride</h2>
+  </div>
+  <div class="grid two">
+    <div class="tile"><h4>Your bike</h4><p>A Royal Enfield with the round Tripper Pod: Hunter 350, Meteor 350, Classic 350 and other models with the same Pod.</p></div>
+    <div class="tile"><h4>Your phone</h4><p>Android 8.0 or newer, with Bluetooth and GPS. Mobile data is needed only to search and plan routes.</p></div>
+  </div>
+  <div class="callout"><span class="joke">The app is free, but the bike costs.</span><br>You&rsquo;ll also need a full tank and somewhere to go.</div>
+</section>
+
+<section id="help">
+  <div class="section-head measure">
+    <span class="eyebrow">Help</span>
+    <h2>Common questions</h2>
+  </div>
+  <details class="faq"><summary>The Pod doesn&rsquo;t show a PIN when I pair</summary>
+    <ol>
+      <li>Force-stop the official Royal Enfield app. The Pod talks to one phone app at a time.</li>
+      <li>In your phone&rsquo;s Bluetooth settings, choose <em>Forget</em> for <b>RE_DISP</b> if it&rsquo;s listed.</li>
+      <li>Switch the ignition off, wait 10 seconds, switch it on, and tap <em>Re-pair</em> within about 20 seconds. The Pod is only discoverable for a short time after it wakes up.</li>
+      <li>Still nothing? Open <em>Pod &rarr; Show frame log</em>, tap <em>Share log</em>, and send it along with your issue.</li>
+    </ol>
+  </details>
+  <details class="faq"><summary>Do I have to pair every time I ride?</summary>
+    <p>No. Pair once and TripGator reconnects by itself when you switch the bike on. Re-pair only for a new Pod, or if it stops connecting.</p>
+  </details>
+  <details class="faq"><summary>The connection drops when my screen is off</summary>
+    <p>Go to <em>Settings &rarr; Allow unrestricted battery</em>. This matters most on Samsung, Xiaomi, Redmi, Realme, Vivo and Oppo phones. On Xiaomi, also turn on <em>Autostart</em> for TripGator.</p>
+  </details>
+  <details class="faq"><summary>Does it work without mobile data?</summary>
+    <p>Yes, once the route is planned. Searching and planning need data. Riding a planned or saved route runs on GPS alone.</p>
+  </details>
+  <details class="faq"><summary>Can the Pod show pictures or my own icons?</summary>
+    <p>No. The Pod&rsquo;s firmware can only draw its built-in arrows and numbers.</p>
+  </details>
+  <details class="faq"><summary>How do I update?</summary>
+    <p>Download the newest APK and install it over the old one. Your pairing, routes and settings are kept.</p>
+  </details>
+  <details class="faq"><summary>What does TripGator do with my data?</summary>
+    <p>There&rsquo;s no account and no cloud backup. Your pairing, saved routes and settings stay on your phone. Place searches and route requests go to Google Maps.</p>
+  </details>
+</section>
+
+</main>
+<footer class="site-foot">
+  <p><b>TripGator 0.5.14</b> &middot; <a href="https://github.com/theashishbisht/TripGator-app/releases/latest">Download</a></p>
+  <p>An independent personal project. Not affiliated with or endorsed by Royal Enfield or Google.</p>
+</footer>
+</body>
+</html>

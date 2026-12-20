@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="TripGator: lean into the miles">
+  <defs>
+    <linearGradient id="i3bezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5F9"/><stop offset="0.4" stop-color="#64748B"/><stop offset="0.72" stop-color="#CBD5E1"/><stop offset="1" stop-color="#1E293B"/></linearGradient>
+    <radialGradient id="i3dial" cx="0.5" cy="0.46" r="0.54"><stop offset="0" stop-color="#1E3A8A"/><stop offset="0.7" stop-color="#0F172A"/><stop offset="1" stop-color="#060A14"/></radialGradient>
+    <linearGradient id="i3crystal" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.46"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.06"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="#0B1120"/>
+  <!-- The mark. data-android-*: where branding/make_android_icons.py centres it and how big it draws it in the launcher icon. -->
+  <g transform="translate(0 0) scale(1)" data-android-scale="0.33" data-android-mid="120 120">
+    <!-- Chrome and gunmetal Pod bezel -->
+    <circle cx="120" cy="120" r="104" fill="url(#i3bezel)"/>
+    <circle cx="120" cy="120" r="91" fill="#1E293B"/>
+    <circle cx="120" cy="120" r="85" fill="url(#i3dial)"/>
+    <!-- Subtle compass degree ticks -->
+    <path d="M120,40 L120,48 M120,192 L120,200 M40,120 L48,120 M192,120 L200,120 M63,63 L69,69 M177,63 L171,69 M63,177 L69,171 M177,177 L171,171" fill="none" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Glowing four-colour map diamond inside the dial -->
+    <path d="M117,56 L62,111 L117,111 Z" fill="#22C55E" fill-opacity="0.85"/>
+    <path d="M123,56 L178,111 L123,111 Z" fill="#38BDF8" fill-opacity="0.88"/>
+    <path d="M123,117 L178,117 L123,172 Z" fill="#FACC15" fill-opacity="0.88"/>
+    <path d="M117,117 L62,117 L117,172 Z" fill="#94A3B8" fill-opacity="0.75"/>
+    <!-- Glossy crimson-glass pin with a bike wheel -->
+    <path id="pin" d="M120,178 C104,149 90,134 90,115 A30,30 0 0 1 150,115 C150,134 136,149 120,178Z" fill="#EF4444" stroke="#FFFFFF" stroke-width="4.5"/>
+    <circle cx="120" cy="115" r="15" fill="#FFFFFF"/>
+    <circle cx="120" cy="115" r="10.5" fill="none" stroke="#B91C1C" stroke-width="2.4"/>
+    <path d="M120,105 V125 M111.3,110 L128.7,120 M128.7,110 L111.3,120" stroke="#B91C1C" stroke-width="2"/>
+    <circle cx="120" cy="115" r="3.5" fill="#B91C1C"/>
+    <!-- Curved diagonal watch-crystal reflection -->
+    <circle cx="120" cy="120" r="85" fill="url(#i3crystal)"/>
+  </g>
+</svg>
