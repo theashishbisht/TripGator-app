@@ -324,15 +324,119 @@
     <h2>Install on iPhone (early preview)</h2>
     <p class="muted">The iPhone app is at an early stage. It can pair with the Pod, connect, set the Pod&rsquo;s clock, run the icon test and show the frame log. Maps and turn-by-turn navigation aren&rsquo;t in it yet.</p>
   </div>
-  <div class="callout">TripGator isn&rsquo;t on the App Store. You install it yourself with <b>AltStore</b> or <b>SideStore</b> and your own Apple ID. It&rsquo;s free, but with a free Apple ID the app has to be refreshed every 7 days, and you can have up to 3 such apps at a time.</div>
-  <ol class="steps measure" style="margin-top:1.25rem">
-    <li><div><strong>Set up AltStore on a computer.</strong> Follow the guide at <a href="https://altstore.io" rel="noopener">altstore.io</a> (Windows or Mac). It installs AltStore on your iPhone over a cable. <a href="https://sidestore.io" rel="noopener">SideStore</a> works too, and can refresh the app without a computer.</div></li>
-    <li><div><strong>Turn on Developer Mode.</strong> On the iPhone go to <em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em>, switch it on and restart.</div></li>
-    <li><div><strong>Download the app on your iPhone.</strong> Open this page in Safari and tap the button below. The file is saved to Files.</div></li>
-    <li><div><strong>Install it.</strong> Open AltStore (or SideStore), go to <em>My Apps</em>, tap <b>+</b> and choose <b>TripGator.ipa</b>.</div></li>
-    <li><div><strong>Trust and refresh.</strong> If iPhone asks, trust your Apple ID under <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em>. Open AltStore at least once a week so the app keeps opening.</div></li>
-  </ol>
-  <div class="hero-actions"><a class="cta main" href="https://github.com/theashishbisht/TripGator-app/releases/latest/download/TripGator.ipa"><svg width="16" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.150 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.18.65-2.88 1.48-.62.72-1.17 1.91-1.020 3.04 1.1.08 2.21-.55 2.89-1.37z"/></svg> Download TripGator.ipa</a></div>
+  <div class="callout">TripGator isn&rsquo;t on the App Store. You install it yourself with <b>AltStore</b> or <b>SideStore</b> and your own Apple ID. It&rsquo;s free, but with a free Apple ID the app has to be refreshed every 7 days, and you can have up to 3 such apps at a time. You need a computer once, for the setup.</div>
+
+  <div class="flow" id="ios-flow" data-tool="altstore" data-pc="win">
+    <nav class="flow-chart" aria-label="Install flowchart: tap a box to open that step" hidden></nav>
+    <div class="flow-main">
+
+    <ol class="flow-steps">
+      <li class="flow-step" data-title="Choose">
+        <h3>Choose how you&rsquo;ll install</h3>
+        <p class="muted">Both are free and use your own Apple ID. Pick one; you can come back and change it.</p>
+        <div class="flow-pick" role="radiogroup" aria-label="Install tool">
+          <button type="button" class="pick" data-set="tool" data-val="altstore" role="radio"><b>AltStore</b><span>Simplest setup. To refresh each week, your computer runs AltServer on the same Wi-Fi as the iPhone.</span></button>
+          <button type="button" class="pick" data-set="tool" data-val="sidestore" role="radio"><b>SideStore</b><span>A bit more setup. After that it refreshes from the iPhone alone, no computer needed.</span></button>
+        </div>
+        <p class="muted" style="margin-top:.9rem">Which computer will you use for the one-time setup?</p>
+        <div class="flow-pick small" role="radiogroup" aria-label="Computer">
+          <button type="button" class="pick" data-set="pc" data-val="win" role="radio"><b>Windows PC</b></button>
+          <button type="button" class="pick" data-set="pc" data-val="mac" role="radio"><b>Mac</b></button>
+        </div>
+      </li>
+
+      <li class="flow-step" data-title="Computer">
+        <h3>Set up the computer</h3>
+        <div data-for="altstore">
+          <ol>
+            <li data-for="win">Install <b>iTunes</b> and <b>iCloud</b> from Apple&rsquo;s website, not the Microsoft Store versions, and sign in to iCloud.</li>
+            <li data-for="win">Download <b>AltServer for Windows</b> from <a href="https://altstore.io" rel="noopener" target="_blank">altstore.io</a> and run it. It sits in the taskbar tray.</li>
+            <li data-for="mac">Download <b>AltServer for Mac</b> from <a href="https://altstore.io" rel="noopener" target="_blank">altstore.io</a>, move it to Applications and open it. It sits in the menu bar.</li>
+            <li>Connect the iPhone with a cable, unlock it and tap <b>Trust</b> if it asks.</li>
+          </ol>
+        </div>
+        <div data-for="sidestore">
+          <p>Follow the install guide at <a href="https://sidestore.io" rel="noopener" target="_blank">sidestore.io</a> for <span data-for="win">Windows</span><span data-for="mac">Mac</span>. It uses the computer once to put SideStore on the iPhone and to make a <em>pairing file</em>, and sets up the small VPN app SideStore uses to refresh by itself.</p>
+        </div>
+        <details class="flow-help"><summary>Stuck?</summary><p>If the computer doesn&rsquo;t see the iPhone, try another cable or USB port, unlock the phone and tap Trust again. <span data-for="win">On Windows, iTunes must be able to see the iPhone first.</span></p></details>
+      </li>
+
+      <li class="flow-step" data-title="Store app">
+        <h3>Put <span data-for="altstore">AltStore</span><span data-for="sidestore">SideStore</span> on the iPhone</h3>
+        <ol data-for="altstore">
+          <li>Click the AltServer icon <span data-for="win">in the tray</span><span data-for="mac">in the menu bar</span> &rarr; <b>Install AltStore</b> &rarr; choose your iPhone.</li>
+          <li>Sign in with your Apple ID. It&rsquo;s sent only to Apple, to sign the app.</li>
+          <li>After a minute the AltStore icon appears on the iPhone.</li>
+        </ol>
+        <p data-for="sidestore">Finish the SideStore guide until the SideStore icon is on the iPhone and it opens.</p>
+        <details class="flow-help"><summary>Stuck?</summary><p>&ldquo;Maximum number of apps&rdquo;: a free Apple ID allows 3 apps at a time, including AltStore or SideStore itself. Remove one in My Apps.</p></details>
+      </li>
+
+      <li class="flow-step" data-title="Trust">
+        <h3>Trust your Apple ID and turn on Developer Mode</h3>
+        <ol>
+          <li>On the iPhone: <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em> &rarr; tap your Apple ID &rarr; <b>Trust</b>.</li>
+          <li><em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em> &rarr; switch it on &rarr; <b>Restart</b>. After the restart, tap <b>Turn On</b> and enter the passcode.</li>
+        </ol>
+        <details class="flow-help"><summary>No Developer Mode switch?</summary><p>It appears only after an app like <span data-for="altstore">AltStore</span><span data-for="sidestore">SideStore</span> is installed, and only on iOS 16 or newer. Open the store app once, then look again.</p></details>
+      </li>
+
+      <li class="flow-step" data-title="Download">
+        <h3>Download TripGator on the iPhone</h3>
+        <div class="on-ios">
+          <p>Tap the button. Safari saves <b>TripGator.ipa</b> to the Files app (Downloads).</p>
+          <div class="hero-actions"><a class="cta main" href="https://github.com/theashishbisht/TripGator-app/releases/latest/download/TripGator.ipa">Download TripGator.ipa</a></div>
+        </div>
+        <div class="off-ios">
+          <p>You&rsquo;re not on an iPhone right now. Open this page in <b>Safari on the iPhone</b> and come back to this step:</p>
+          <div class="hero-actions">
+            <button type="button" class="cta line" data-act="copy">Copy page link</button>
+            <button type="button" class="cta line" data-act="share" hidden>Share</button>
+            <a class="cta line" href="https://github.com/theashishbisht/TripGator-app/releases/latest/download/TripGator.ipa">Download here anyway</a>
+          </div>
+          <p class="muted flow-note" aria-live="polite"></p>
+        </div>
+      </li>
+
+      <li class="flow-step" data-title="Install">
+        <h3>Install it</h3>
+        <ol>
+          <li>Open <span data-for="altstore">AltStore</span><span data-for="sidestore">SideStore</span> &rarr; <b>My Apps</b> &rarr; tap <b>+</b> at the top.</li>
+          <li>Choose <b>TripGator.ipa</b> from Downloads.</li>
+          <li data-for="altstore">Keep AltServer running on the computer, on the same Wi-Fi, while it installs.</li>
+          <li>When TripGator appears in My Apps, it&rsquo;s on your Home Screen.</li>
+        </ol>
+        <details class="flow-help"><summary>Install failed?</summary><p>Check the Wi-Fi<span data-for="altstore"> and that AltServer is running</span>, then try again. If the file name isn&rsquo;t TripGator.ipa (for example TripGator.ipa.zip), download it again in Safari.</p></details>
+      </li>
+
+      <li class="flow-step" data-title="Pair">
+        <h3>Open TripGator and pair</h3>
+        <ol>
+          <li>Open TripGator and allow <b>Bluetooth</b>.</li>
+          <li>Close the Royal Enfield app, and turn Bluetooth off on any other phone that has paired with the Pod.</li>
+          <li>Tap <b>Pair Pod</b>, then switch the ignition on. Type the PIN the Pod shows and tap <b>Send PIN</b>.</li>
+        </ol>
+        <p class="muted">Keep TripGator open on screen in this preview: if the iPhone locks, the Pod drops the link.</p>
+      </li>
+
+      <li class="flow-step" data-title="Refresh">
+        <h3>Refresh every week</h3>
+        <p>Apps signed with a free Apple ID stop opening after 7 days. Refresh before then:</p>
+        <p data-for="altstore">Open AltStore &rarr; <b>My Apps</b> &rarr; <b>Refresh All</b>, with AltServer running on the computer on the same Wi-Fi.</p>
+        <p data-for="sidestore">Open SideStore &rarr; <b>My Apps</b> &rarr; <b>Refresh All</b>. Its VPN app needs to be on while it refreshes.</p>
+        <div class="hero-actions"><button type="button" class="cta main" data-act="remind">Add a weekly reminder to my calendar</button></div>
+        <p class="muted" style="margin-top:.8rem">Refresh before a long ride too: if it expires on the road, it won&rsquo;t open until you refresh.</p>
+      </li>
+    </ol>
+
+    <div class="flow-nav" hidden>
+      <button type="button" class="cta line" data-act="back">&larr; Back</button>
+      <span class="flow-count muted"></span>
+      <button type="button" class="cta main" data-act="next">Next &rarr;</button>
+    </div>
+    </div>
+  </div>
+  <p class="muted small-links">Prefer the plain file? <a href="https://github.com/theashishbisht/TripGator-app/releases/latest/download/TripGator.ipa">Download TripGator.ipa</a></p>
 </section>
 
 <section id="needs">
@@ -387,5 +491,6 @@
   <p><b>&copy; 2026 The TripGator Author.</b> All rights reserved. &middot; <a href="legal.html">Terms &amp; privacy</a> &middot; <a href="legal.html#safety">Safety</a></p>
   <p>An independent personal project. Not affiliated with or endorsed by Royal Enfield or Google.</p>
 </footer>
+<script src="install-flow.js"></script>
 </body>
 </html>
