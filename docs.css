@@ -926,3 +926,80 @@ button.pp-switch { border: 0; padding: 0; }
   .pp-screen { height: 564px; }
   .pp-stage { gap: 1.5rem; padding: 1.25rem .75rem; }
 }
+
+/* =========================================================================
+   ANY SCREEN: phones, tablets, laptops and big monitors (website and review pages)
+   ========================================================================= */
+html, body { overflow-x: hidden; }
+main img, main svg, main iframe, main video { max-width: 100%; }
+main a { overflow-wrap: anywhere; }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Small laptops: the theme buttons shrink to icons so the header stays on one row */
+@media (max-width: 1280px) {
+  #active-theme-name, .btn-theme-next span { display: none; }
+  .suite-inner { flex-wrap: nowrap; }
+  .suite-links { flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .suite-links::-webkit-scrollbar { display: none; }
+  .suite-links a { flex: none; white-space: nowrap; padding: .4rem .6rem; }
+  .suite-links a:first-child { margin-left: auto; } /* right-aligned when there's room, scrolls from the start when not */
+  .suite-controls { flex: none; flex-wrap: nowrap; }
+  .refresh { white-space: nowrap; }
+}
+
+/* Tablets: the Pod preview sits centred under the intro */
+@media (max-width: 820px) {
+  .mc-pod-widget { flex-direction: column; align-items: center; }
+  .mc-pod-caption { text-align: center; }
+}
+
+/* Tablets and phones: logo and theme on one row, the page links in one row below that scrolls sideways */
+@media (max-width: 1000px) {
+  .suite-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .45rem .6rem; }
+  .suite-links {
+    grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: nowrap; gap: .15rem; overflow-x: auto;
+    scrollbar-width: none; margin: 0 -1.25rem; padding: 0 1.25rem .1rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1rem, #000 calc(100% - 1.5rem), transparent);
+            mask-image: linear-gradient(90deg, transparent 0, #000 1rem, #000 calc(100% - 1.5rem), transparent);
+  }
+  .suite-links::-webkit-scrollbar { display: none; }
+  .suite-links a { flex: none; white-space: nowrap; padding: .38rem .6rem; }
+  .suite-links a:first-child { margin-left: 0; }
+  .suite-controls { gap: .45rem; }
+  #active-theme-name, .btn-theme-next span { display: none; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .suite-inner { padding: .55rem .85rem; }
+  .suite-links { margin: 0 -.85rem; padding: 0 .85rem .1rem; }
+  .refresh { font-size: .74rem; }
+  .shell { padding: 1.1rem .85rem 3rem; }
+  h2 { font-size: 1.4rem; }
+  .lede { font-size: 1rem; }
+  .mc-hero { padding: 1.15rem 1rem; border-radius: 18px; gap: 1.25rem; }
+  .mc-highlights { grid-template-columns: minmax(0, 1fr); }
+  .meta { gap: .4rem; }
+  .meta span { font-size: .74rem; padding: .28rem .6rem; }
+  .tile { padding: .9rem 1rem; }
+  .callout { padding: .9rem 1rem; }
+  .pp-toolbar { justify-content: center; padding: .55rem; }
+  .pp-group { justify-content: center; }
+  ol.steps > li { grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+  th, td { padding: .55rem .6rem; }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .brand-name { font-size: .95rem; }
+  .mc-pod-bezel { width: 136px; height: 136px; }
+  .pp-frame { width: 256px; }
+}
+
+/* Big monitors: a little more room, never stretched */
+@media (min-width: 1500px) {
+  .site { max-width: 1200px; }
+  .shell { max-width: 1440px; }
+}
