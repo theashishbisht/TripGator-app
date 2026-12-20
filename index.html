@@ -23,6 +23,7 @@
   .cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
   .cta.main { background: var(--primary); color: var(--on-primary, #fff); }
   .cta.line { background: transparent; color: var(--primary); }
+  .small-links { margin-top: .7rem; font-size: .85rem; }
   .hero-brand { display: flex; align-items: center; gap: .9rem; margin-bottom: .9rem; }
   .hero-brand img { width: 64px; height: 64px; }
   .hero-brand .motto { font-family: var(--f-display); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; color: var(--accent); }
@@ -44,7 +45,7 @@
 <header class="suite"><div class="suite-inner">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true"><img src="icon.svg" alt="" width="24" height="24"></span><span class="brand-name">TripGator</span></a>
   <nav class="suite-links" aria-label="Sections">
-    <a href="#features">Features</a><a href="#how">How it works</a><a href="#preview">Preview</a><a href="#help">Help</a><a href="https://github.com/theashishbisht/TripGator-app/releases/latest">Download</a>
+    <a href="#features">Features</a><a href="#how">How it works</a><a href="#preview">Preview</a><a href="#iphone">iPhone</a><a href="#help">Help</a><a href="https://github.com/theashishbisht/TripGator-app/releases/latest/download/TripGator.apk">Download</a>
   </nav>
   <div class="suite-controls">
     <div class="theme-switcher">
@@ -72,14 +73,18 @@
       <div class="hero-brand"><img src="icon.svg" alt="TripGator icon"><div><h1>TripGator</h1><span class="motto">Lean into the miles</span></div></div>
       <p class="lede">Google Maps turn-by-turn directions on your Royal Enfield <b>Tripper Pod</b>. Plan a route on your phone, put the phone in your pocket, and follow the arrows on the Pod.</p>
       <div class="hero-actions">
-        <a class="cta main" href="https://github.com/theashishbisht/TripGator-app/releases/latest">
+        <a class="cta main" href="https://github.com/theashishbisht/TripGator-app/releases/latest/download/TripGator.apk">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.76 3.5 12.69 3.5 15h17c0-2.31-1.3-4.24-2.9-5.52zM9 12.75a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
           Download for Android</a>
-        <a class="cta line" href="#preview">See the app</a>
+        <a class="cta line" href="#iphone">
+          <svg width="16" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.150 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.18.65-2.88 1.48-.62.72-1.17 1.91-1.020 3.04 1.1.08 2.21-.55 2.89-1.37z"/></svg>
+          Install on iPhone</a>
       </div>
+      <p class="small-links"><a href="https://github.com/theashishbisht/TripGator-app/releases">Previous versions</a> &middot; <a href="#preview">See the app</a></p>
       <div class="meta" style="margin-top:1rem">
         <span>Version <b>0.5.14</b></span>
         <span>Android <b>8.0 or newer</b></span>
+        <span>iPhone <b>iOS 16+, preview</b></span>
         <span>Price <b>Free</b></span>
       </div>
     </div>
@@ -331,8 +336,25 @@
       </div>
     </div>
   </div>
-  <p class="muted" style="text-align:center;margin-top:1rem">The iPhone version is still being built. Android is available now.</p>
+  <p class="muted" style="text-align:center;margin-top:1rem">The full app is on Android. The iPhone app is an early preview with the Pod screen only: see <a href="#iphone">Install on iPhone</a>.</p>
   <script src="phone-preview.js"></script>
+</section>
+
+<section id="iphone">
+  <div class="section-head measure">
+    <span class="eyebrow">iPhone</span>
+    <h2>Install on iPhone (early preview)</h2>
+    <p class="muted">The iPhone app is at an early stage. It can pair with the Pod, connect, set the Pod&rsquo;s clock, run the icon test and show the frame log. Maps and turn-by-turn navigation aren&rsquo;t in it yet.</p>
+  </div>
+  <div class="callout">TripGator isn&rsquo;t on the App Store. You install it yourself with <b>AltStore</b> or <b>SideStore</b> and your own Apple ID. It&rsquo;s free, but with a free Apple ID the app has to be refreshed every 7 days, and you can have up to 3 such apps at a time.</div>
+  <ol class="steps measure" style="margin-top:1.25rem">
+    <li><div><strong>Set up AltStore on a computer.</strong> Follow the guide at <a href="https://altstore.io" rel="noopener">altstore.io</a> (Windows or Mac). It installs AltStore on your iPhone over a cable. <a href="https://sidestore.io" rel="noopener">SideStore</a> works too, and can refresh the app without a computer.</div></li>
+    <li><div><strong>Turn on Developer Mode.</strong> On the iPhone go to <em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em>, switch it on and restart.</div></li>
+    <li><div><strong>Download the app on your iPhone.</strong> Open this page in Safari and tap the button below. The file is saved to Files.</div></li>
+    <li><div><strong>Install it.</strong> Open AltStore (or SideStore), go to <em>My Apps</em>, tap <b>+</b> and choose <b>TripGator.ipa</b>.</div></li>
+    <li><div><strong>Trust and refresh.</strong> If iPhone asks, trust your Apple ID under <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em>. Open AltStore at least once a week so the app keeps opening.</div></li>
+  </ol>
+  <div class="hero-actions"><a class="cta main" href="https://github.com/theashishbisht/TripGator-app/releases/latest/download/TripGator.ipa"><svg width="16" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.150 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.18.65-2.88 1.48-.62.72-1.17 1.91-1.020 3.04 1.1.08 2.21-.55 2.89-1.37z"/></svg> Download TripGator.ipa</a></div>
 </section>
 
 <section id="needs">
@@ -342,7 +364,7 @@
   </div>
   <div class="grid two">
     <div class="tile"><h4>Your bike</h4><p>A Royal Enfield with the round Tripper Pod: Hunter 350, Meteor 350, Classic 350 and other models with the same Pod.</p></div>
-    <div class="tile"><h4>Your phone</h4><p>Android 8.0 or newer, with Bluetooth and GPS. Mobile data is needed only to search and plan routes.</p></div>
+    <div class="tile"><h4>Your phone</h4><p>Android 8.0 or newer, with Bluetooth and GPS. Mobile data is needed only to search and plan routes. On iPhone (iOS 16 or newer), only the early preview is available for now.</p></div>
   </div>
   <div class="callout"><span class="joke">The app is free, but the bike costs.</span><br>You&rsquo;ll also need a full tank and somewhere to go.</div>
 </section>
@@ -373,7 +395,7 @@
     <p>No. The Pod&rsquo;s firmware can only draw its built-in arrows and numbers.</p>
   </details>
   <details class="faq"><summary>How do I update?</summary>
-    <p>Download the newest APK and install it over the old one. Your pairing, routes and settings are kept.</p>
+    <p>Download the newest APK and install it over the old one. Your pairing, routes and settings are kept. Need an older version? They&rsquo;re all on the <a href="https://github.com/theashishbisht/TripGator-app/releases">releases page</a>.</p>
   </details>
   <details class="faq"><summary>What does TripGator do with my data?</summary>
     <p>There&rsquo;s no account and no cloud backup. Your pairing, saved routes and settings stay on your phone. Place searches and route requests go to Google Maps.</p>
@@ -382,7 +404,7 @@
 
 </main>
 <footer class="site-foot">
-  <p><b>TripGator 0.5.14</b> &middot; <a href="https://github.com/theashishbisht/TripGator-app/releases/latest">Download</a></p>
+  <p><b>TripGator 0.5.14</b> &middot; <a href="https://github.com/theashishbisht/TripGator-app/releases/latest/download/TripGator.apk">Android</a> &middot; <a href="#iphone">iPhone</a> &middot; <a href="https://github.com/theashishbisht/TripGator-app/releases">Previous versions</a></p>
   <p>An independent personal project. Not affiliated with or endorsed by Royal Enfield or Google.</p>
 </footer>
 </body>
